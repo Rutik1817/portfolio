@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rutik Koli — Data Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0a0a0a;
+      --surface:   #111111;
+      --surface2:  #1a1a1a;
+      --border:    #2a2a2a;
+      --border2:   #333333;
+      --green:     #3ecf8e;
+      --green-dim: #22c77b22;
+      --green-glow:#3ecf8e44;
+      --purple:    #a78bfa;
+      --purple-dim:#a78bfa18;
+      --blue:      #60a5fa;
+      --blue-dim:  #60a5fa18;
+      --text:      #ededed;
+      --muted:     #888888;
+      --muted2:    #555555;
+      --font:      'Inter', sans-serif;
+      --mono:      'JetBrains Mono', monospace;
+      --radius:    10px;
+      --transition: 0.22s ease;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--green); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(10,10,10,0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2rem; height: 56px;
+    }
+    .nav-logo {
+      font-family: var(--mono);
+      font-size: 14px;
+      color: var(--green);
+      letter-spacing: 0.04em;
+    }
+    .nav-links { display: flex; gap: 1.75rem; }
+    .nav-links a {
+      color: var(--muted); font-size: 13.5px; font-weight: 500;
+      transition: color var(--transition);
+    }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 80px 2rem 4rem;
+      max-width: 860px; margin: 0 auto;
+      position: relative;
+    }
+    .hero-eyebrow {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--green);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 1.4rem;
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 28px; height: 1px;
+      background: var(--green);
+    }
+    .hero h1 {
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 span { color: var(--green); }
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 560px;
+      line-height: 1.75;
+      margin-bottom: 2.4rem;
+    }
+    .hero-badges {
+      display: flex; flex-wrap: wrap; gap: 0.5rem;
+      margin-bottom: 2.6rem;
+    }
+    .badge {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--green);
+      background: var(--green-dim);
+      border: 1px solid #3ecf8e33;
+      border-radius: 4px;
+      padding: 3px 10px;
+      transition: background var(--transition), border-color var(--transition);
+    }
+    .badge:hover {
+      background: #3ecf8e33;
+      border-color: #3ecf8e66;
+    }
+    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--green);
+      color: #0a0a0a;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 10px 22px;
+      border-radius: 6px;
+      transition: opacity var(--transition), transform var(--transition);
+      display: inline-block;
+    }
+    .btn-primary:hover { opacity: 0.85; text-decoration: none; transform: translateY(-1px); }
+    .btn-secondary {
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 10px 22px;
+      border-radius: 6px;
+      border: 1px solid var(--border2);
+      transition: border-color var(--transition), transform var(--transition);
+      display: inline-block;
+    }
+    .btn-secondary:hover { border-color: var(--muted); text-decoration: none; transform: translateY(-1px); }
+
+    /* glow blob */
+    .hero::before {
+      content: '';
+      position: absolute; top: 30%; left: -10%;
+      width: 500px; height: 400px;
+      background: radial-gradient(ellipse at center, #3ecf8e14 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+      border-top: 1px solid var(--border);
+    }
+    .section-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--green);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-size: 1.7rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 2.4rem;
+    }
+
+    /* ── STATS ── */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 3rem;
+    }
+    .stat-card {
+      background: var(--surface);
+      padding: 1.6rem;
+      transition: background var(--transition);
+    }
+    .stat-card:hover { background: var(--surface2); }
+    .stat-num {
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: var(--green);
+      letter-spacing: -0.04em;
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+    .stat-label { font-size: 12.5px; color: var(--muted); }
+
+    /* ── EXPERIENCE ── */
+    .exp-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.8rem;
+      margin-bottom: 1.25rem;
+      transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+    }
+    .exp-card:hover {
+      border-color: var(--border2);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    }
+    .exp-header {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      flex-wrap: wrap; gap: 0.5rem;
+      margin-bottom: 0.4rem;
+    }
+    .exp-role { font-size: 15.5px; font-weight: 600; }
+    .exp-period {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .exp-company {
+      font-size: 13px;
+      color: var(--green);
+      margin-bottom: 1rem;
+    }
+    .exp-bullets { list-style: none; }
+    .exp-bullets li {
+      font-size: 13.5px;
+      color: var(--muted);
+      padding: 0.28rem 0;
+      padding-left: 1.1rem;
+      position: relative;
+      line-height: 1.55;
+    }
+    .exp-bullets li::before {
+      content: '→';
+      position: absolute; left: 0;
+      color: var(--green);
+      font-size: 11px;
+      top: 0.35rem;
+    }
+    .exp-highlight {
+      color: var(--text) !important;
+      font-weight: 500;
+    }
+    .exp-tags {
+      display: flex; flex-wrap: wrap; gap: 0.35rem;
+      margin-top: 1rem;
+    }
+    .exp-tag {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--muted2);
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 2px 7px;
+    }
+
+    /* ── SKILLS ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+    .skill-group {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+    .skill-group:hover {
+      border-color: var(--border2);
+      transform: translateY(-2px);
+    }
+    .skill-group-title {
+      font-size: 11.5px;
+      font-family: var(--mono);
+      color: var(--green);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.9rem;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .skill-tag {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 3px 9px;
+      transition: color var(--transition), border-color var(--transition);
+    }
+    .skill-tag:hover {
+      color: var(--text);
+      border-color: var(--border2);
+    }
+
+    /* ── PROJECTS ── */
+    .projects-tabs {
+      display: flex; gap: 0.5rem;
+      margin-bottom: 1.8rem;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .tab-btn:hover { color: var(--text); border-color: var(--border2); }
+    .tab-btn.active {
+      background: var(--green-dim);
+      border-color: #3ecf8e55;
+      color: var(--green);
+    }
+    .tab-btn.active-purple {
+      background: var(--purple-dim);
+      border-color: #a78bfa55;
+      color: var(--purple);
+    }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .project-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity var(--transition);
+      pointer-events: none;
+    }
+    .project-card.de-card::before {
+      background: radial-gradient(ellipse at top left, #3ecf8e08 0%, transparent 60%);
+    }
+    .project-card.ai-card::before {
+      background: radial-gradient(ellipse at top left, #a78bfa08 0%, transparent 60%);
+    }
+    .project-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+    }
+    .project-card.de-card:hover { border-color: #3ecf8e55; }
+    .project-card.de-card:hover::before { opacity: 1; }
+    .project-card.ai-card:hover { border-color: #a78bfa55; }
+    .project-card.ai-card:hover::before { opacity: 1; }
+
+    .project-header {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      margin-bottom: 0.9rem;
+      gap: 0.5rem;
+    }
+    .project-icon { font-size: 1.4rem; }
+    .project-type-badge {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 3px;
+    }
+    .badge-de {
+      color: var(--green);
+      background: var(--green-dim);
+      border: 1px solid #3ecf8e33;
+    }
+    .badge-ai {
+      color: var(--purple);
+      background: var(--purple-dim);
+      border: 1px solid #a78bfa33;
+    }
+    .project-name {
+      font-size: 14.5px;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .project-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+    .project-stack { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 1rem; }
+    .project-tech {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      border-radius: 3px;
+      padding: 2px 7px;
+    }
+    .tech-de {
+      color: var(--green);
+      background: var(--green-dim);
+    }
+    .tech-ai {
+      color: var(--purple);
+      background: var(--purple-dim);
+    }
+    .project-links {
+      display: flex; gap: 0.6rem;
+    }
+    .project-link {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 3px 10px;
+      transition: color var(--transition), border-color var(--transition);
+      text-decoration: none;
+    }
+    .project-link:hover { color: var(--text); border-color: var(--border2); text-decoration: none; }
+
+    .project-section { display: none; }
+    .project-section.active { display: grid; }
+
+    /* ── EDUCATION ── */
+    .edu-list { display: flex; flex-direction: column; gap: 1rem; }
+    .edu-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem 1.6rem;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 0.5rem;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+    .edu-card:hover { border-color: var(--border2); transform: translateX(3px); }
+    .edu-degree { font-size: 14.5px; font-weight: 600; }
+    .edu-school { font-size: 13px; color: var(--muted); margin-top: 0.2rem; }
+    .edu-meta { text-align: right; }
+    .edu-year {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--green);
+    }
+    .edu-cgpa {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted2);
+      margin-top: 0.2rem;
+    }
+
+    /* ── CERTS ── */
+    .certs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.8rem;
+    }
+    .cert-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex; align-items: flex-start; gap: 0.7rem;
+      transition: border-color var(--transition), color var(--transition), transform var(--transition);
+    }
+    .cert-card:hover { border-color: var(--border2); color: var(--text); transform: translateY(-2px); }
+    .cert-card::before {
+      content: '✦';
+      color: var(--green);
+      font-size: 10px;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+    .cert-issuer {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--muted2);
+      margin-top: 0.3rem;
+    }
+
+    /* ── CONTACT ── */
+    .contact-row {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+    }
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.2rem 1.6rem;
+      display: flex; align-items: center; gap: 0.8rem;
+      font-size: 14px;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+    .contact-card:hover { border-color: var(--green); text-decoration: none; color: var(--text); transform: translateY(-2px); }
+    .contact-icon { font-size: 1.1rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 2.5rem 2rem;
+      font-size: 12.5px;
+      color: var(--muted2);
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── TERMINAL PROMPT ── */
+    .terminal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem 1.6rem;
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2.5rem;
+      overflow: hidden;
+    }
+    .terminal .prompt { color: var(--green); }
+    .terminal .cursor {
+      display: inline-block;
+      width: 8px; height: 14px;
+      background: var(--green);
+      margin-left: 2px;
+      vertical-align: text-bottom;
+      animation: blink 1.1s step-end infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* ── GITHUB LINK ── */
+    .gh-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 4px 12px;
+      transition: color var(--transition), border-color var(--transition);
+    }
+    .gh-link:hover { color: var(--text); border-color: var(--border2); text-decoration: none; }
+
+    @media (max-width: 600px) {
+      nav { padding: 0 1rem; }
+      .nav-links { gap: 1rem; }
+      .hero { padding-top: 90px; }
+      section { padding: 3.5rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">rutik.koli</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="about">
+  <div class="hero-eyebrow">Available for opportunities</div>
+  <h1>Rutik Koli<br/><span>Data Engineer</span></h1>
+  <p class="hero-sub">
+    Building scalable ETL/ELT pipelines and cloud data platforms that turn raw data into reliable, analytics-ready datasets. Specialised in Azure, AWS, PySpark, and AI-powered data solutions.
+  </p>
+  <div class="hero-badges">
+    <span class="badge">Python</span>
+    <span class="badge">PySpark</span>
+    <span class="badge">Apache Spark</span>
+    <span class="badge">SQL</span>
+    <span class="badge">AWS</span>
+    <span class="badge">Azure</span>
+    <span class="badge">Databricks</span>
+    <span class="badge">Delta Lake</span>
+    <span class="badge">LangChain</span>
+    <span class="badge">Apache Airflow</span>
+  </div>
+  <div class="hero-cta">
+    <a href="mailto:rutikk954@gmail.com" class="btn-primary">Get in touch</a>
+    <a href="https://github.com/rutik1817" target="_blank" class="btn-secondary">GitHub ↗</a>
+    <a href="https://www.linkedin.com/in/rutik1817" target="_blank" class="btn-secondary">LinkedIn ↗</a>
+  </div>
+
+  <div class="terminal">
+    <span class="prompt">$</span> python pipeline.py --env prod --source google_ads,meta_ads,ga4<br/>
+    <span style="color:#3ecf8e88">▸</span> CDC incremental load: 60% fewer API calls &nbsp;|&nbsp; Uptime: 99%+ &nbsp;|&nbsp; Latency: same-day<br/>
+    <span class="prompt">$</span> <span class="cursor"></span>
+  </div>
+</div>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="section-label">By the numbers</div>
+  <div class="section-title">Impact at a glance</div>
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-num">50M+</div>
+      <div class="stat-label">Records processed daily with 99%+ uptime</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">60%</div>
+      <div class="stat-label">Reduced API usage via CDC incremental loading</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">65%</div>
+      <div class="stat-label">Less data prep time with Medallion Architecture</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">70%</div>
+      <div class="stat-label">Manual effort eliminated via Python automation</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">40%</div>
+      <div class="stat-label">Faster query runtime with Spark & SQL tuning</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">2yrs</div>
+      <div class="stat-label">Building production data engineering systems</div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Work history</div>
+  <div class="section-title">Experience</div>
+
+  <div class="exp-card">
+    <div class="exp-header">
+      <div class="exp-role">Data Engineer</div>
+      <div class="exp-period">Dec 2024 – Present</div>
+    </div>
+    <div class="exp-company">WhyMedia · Bengaluru</div>
+    <ul class="exp-bullets">
+      <li class="exp-highlight">Engineered end-to-end ETL/ELT pipelines in Python and PySpark ingesting structured marketing data from Google Ads, Meta Ads, and GA4 REST APIs — processing <strong style="color:var(--green)">50M+ records daily</strong> with 99%+ uptime</li>
+      <li>Architected <strong style="color:var(--text)">Medallion Architecture (Bronze/Silver/Gold)</strong> on Azure — ADF for raw ingestion, Azure Databricks + Spark for Silver-layer transformation, Delta Lake for Gold-layer analytics</li>
+      <li>Implemented <strong style="color:var(--text)">CDC-based incremental loading</strong> with watermark strategies — cutting API consumption by <strong style="color:var(--green)">60%</strong> and eliminating full-load overhead for 5+ data sources</li>
+      <li>Optimized SQL queries and Spark workloads using partitioning, broadcast joins, indexing, and Delta OPTIMIZE/ZORDER — improving query runtime by <strong style="color:var(--green)">40%</strong></li>
+      <li>Designed <strong style="color:var(--text)">star schema data models</strong> for marketing KPIs (CPC, CTR, ROAS, CAC) enabling self-serve OLAP reporting</li>
+      <li class="exp-highlight">Automated transformation workflows — eliminated <strong style="color:var(--green)">70% of manual effort</strong> and reduced reporting from 2 days to same-day delivery</li>
+      <li>Built a data quality and validation framework — schema checks, null audits, row-count reconciliation across all pipeline layers</li>
+    </ul>
+    <div class="exp-tags">
+      <span class="exp-tag">Python</span><span class="exp-tag">PySpark</span><span class="exp-tag">Apache Spark</span>
+      <span class="exp-tag">ADF</span><span class="exp-tag">Azure Databricks</span><span class="exp-tag">Delta Lake</span>
+      <span class="exp-tag">PostgreSQL</span><span class="exp-tag">REST APIs</span>
+    </div>
+  </div>
+
+  <div class="exp-card">
+    <div class="exp-header">
+      <div class="exp-role">Data Engineer Intern</div>
+      <div class="exp-period">Sep 2024 – Nov 2024</div>
+    </div>
+    <div class="exp-company">WhyMedia · Bengaluru</div>
+    <ul class="exp-bullets">
+      <li>Developed Python and SQL ETL pipelines to ingest marketing data from REST APIs into PostgreSQL with data quality checks, schema validation, and null handling</li>
+      <li>Implemented <strong style="color:var(--text)">watermark-based incremental loading</strong> to reduce redundant API calls and improve pipeline efficiency</li>
+      <li>Contributed to star schema data modeling for marketing KPIs — gained hands-on experience in dimensional modeling and analytics dataset design</li>
+    </ul>
+    <div class="exp-tags">
+      <span class="exp-tag">Python</span><span class="exp-tag">SQL</span><span class="exp-tag">Pandas</span>
+      <span class="exp-tag">PostgreSQL</span><span class="exp-tag">REST APIs</span>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Tech stack</div>
+  <div class="section-title">Skills & Tools</div>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <div class="skill-group-title">Languages</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">PySpark</span>
+        <span class="skill-tag">Apache Spark</span>
+        <span class="skill-tag">SQL</span>
+        <span class="skill-tag">Spark SQL</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Azure</div>
+      <div class="skill-tags">
+        <span class="skill-tag">ADF</span>
+        <span class="skill-tag">Databricks</span>
+        <span class="skill-tag">ADLS Gen2</span>
+        <span class="skill-tag">Synapse Analytics</span>
+        <span class="skill-tag">Azure SQL DB</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">AWS</div>
+      <div class="skill-tags">
+        <span class="skill-tag">S3</span>
+        <span class="skill-tag">Glue</span>
+        <span class="skill-tag">Athena</span>
+        <span class="skill-tag">Redshift</span>
+        <span class="skill-tag">CloudWatch</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Data Engineering</div>
+      <div class="skill-tags">
+        <span class="skill-tag">ETL/ELT</span>
+        <span class="skill-tag">Medallion Architecture</span>
+        <span class="skill-tag">Delta Lake</span>
+        <span class="skill-tag">CDC</span>
+        <span class="skill-tag">Batch Processing</span>
+        <span class="skill-tag">Data Quality</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Data Modeling</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Star Schema</span>
+        <span class="skill-tag">Snowflake Schema</span>
+        <span class="skill-tag">Dimensional Modeling</span>
+        <span class="skill-tag">PostgreSQL</span>
+        <span class="skill-tag">MySQL</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Orchestration & Tools</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Apache Airflow</span>
+        <span class="skill-tag">REST APIs</span>
+        <span class="skill-tag">Git</span>
+        <span class="skill-tag">GitHub Actions</span>
+        <span class="skill-tag">CI/CD</span>
+        <span class="skill-tag">Agile/Scrum</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">AI & LLM</div>
+      <div class="skill-tags">
+        <span class="skill-tag">LangChain</span>
+        <span class="skill-tag">Ollama</span>
+        <span class="skill-tag">FAISS</span>
+        <span class="skill-tag">HuggingFace</span>
+        <span class="skill-tag">Streamlit</span>
+        <span class="skill-tag">MedGemma</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Storage & Format</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Apache Parquet</span>
+        <span class="skill-tag">SQLite</span>
+        <span class="skill-tag">SQLAlchemy</span>
+        <span class="skill-tag">FAISS Vector DB</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">What I've built</div>
+  <div class="section-title">Featured Projects</div>
+
+  <div class="projects-tabs">
+    <button class="tab-btn active" onclick="showTab('all', this)">All</button>
+    <button class="tab-btn" onclick="showTab('de', this)">Data Engineering</button>
+    <button class="tab-btn" onclick="showTab('ai', this)">AI Projects</button>
+  </div>
+
+  <!-- ALL -->
+  <div class="project-section projects-grid active" id="tab-all">
+
+    <!-- DE: Digital Marketing -->
+    <div class="project-card de-card">
+      <div class="project-header">
+        <div class="project-icon">📡</div>
+        <span class="project-type-badge badge-de">Data Eng</span>
+      </div>
+      <div class="project-name">Digital Marketing Analytics Pipeline</div>
+      <div class="project-desc">Production-grade ELT pipeline on Azure ingesting 50M+ daily records from Google Ads, Meta Ads, and GA4 — with CDC-based incremental ingestion, Medallion Architecture, and star schema modeling powering BI dashboards.</div>
+      <div class="project-stack">
+        <span class="project-tech tech-de">Python</span>
+        <span class="project-tech tech-de">PySpark</span>
+        <span class="project-tech tech-de">ADF</span>
+        <span class="project-tech tech-de">ADLS Gen2</span>
+        <span class="project-tech tech-de">Azure Databricks</span>
+        <span class="project-tech tech-de">Delta Lake</span>
+        <span class="project-tech tech-de">PostgreSQL</span>
+      </div>
+    </div>
+
+    <!-- DE: Gaming -->
+    <div class="project-card de-card">
+      <div class="project-header">
+        <div class="project-icon">🎮</div>
+        <span class="project-type-badge badge-de">Data Eng</span>
+      </div>
+      <div class="project-name">Gaming User Analytics Platform</div>
+      <div class="project-desc">Scalable PySpark ETL pipelines in Azure Databricks ingesting gaming activity, creator engagement, and subscription data into Delta Lake on Amazon S3 — Gold-layer KPIs queried via Amazon Athena and Redshift.</div>
+      <div class="project-stack">
+        <span class="project-tech tech-de">Azure Databricks</span>
+        <span class="project-tech tech-de">PySpark</span>
+        <span class="project-tech tech-de">Delta Lake</span>
+        <span class="project-tech tech-de">Amazon S3</span>
+        <span class="project-tech tech-de">AWS Glue</span>
+        <span class="project-tech tech-de">Amazon Athena</span>
+        <span class="project-tech tech-de">Redshift</span>
+      </div>
+    </div>
+
+    <!-- AI: Data Analyst -->
+    <div class="project-card ai-card">
+      <div class="project-header">
+        <div class="project-icon">🤖</div>
+        <span class="project-type-badge badge-ai">AI Project</span>
+      </div>
+      <div class="project-name">AI Data Analyst 2.0</div>
+      <div class="project-desc">Turns natural language questions into executable SQL against a local SQLite database. Uses LangChain with local Ollama models (QwenCoder, DeepSeek-R1) for deterministic, schema-aware query generation with temperature=0.</div>
+      <div class="project-stack">
+        <span class="project-tech tech-ai">Python</span>
+        <span class="project-tech tech-ai">LangChain</span>
+        <span class="project-tech tech-ai">Ollama</span>
+        <span class="project-tech tech-ai">SQLite</span>
+        <span class="project-tech tech-ai">SQLAlchemy</span>
+        <span class="project-tech tech-ai">Streamlit</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/rutik1817" target="_blank" class="project-link">↗ GitHub</a>
+      </div>
+    </div>
+
+    <!-- AI: Medical Chatbot -->
+    <div class="project-card ai-card">
+      <div class="project-header">
+        <div class="project-icon">🏥</div>
+        <span class="project-type-badge badge-ai">AI Project</span>
+      </div>
+      <div class="project-name">Medical Knowledge Chatbot</div>
+      <div class="project-desc">RAG-powered medical chatbot that embeds and indexes medical PDFs using FAISS vector store and HuggingFace models via LangChain. Users query medical knowledge bases through a Streamlit interface with semantic retrieval.</div>
+      <div class="project-stack">
+        <span class="project-tech tech-ai">Python</span>
+        <span class="project-tech tech-ai">LangChain</span>
+        <span class="project-tech tech-ai">FAISS</span>
+        <span class="project-tech tech-ai">HuggingFace</span>
+        <span class="project-tech tech-ai">PyPDF</span>
+        <span class="project-tech tech-ai">Streamlit</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/rutik1817" target="_blank" class="project-link">↗ GitHub</a>
+      </div>
+    </div>
+
+    <!-- AI: SafeSpace -->
+    <div class="project-card ai-card">
+      <div class="project-header">
+        <div class="project-icon">🧠</div>
+        <span class="project-type-badge badge-ai">AI Project</span>
+      </div>
+      <div class="project-name">SafeSpace — AI Therapist</div>
+      <div class="project-desc">Compassionate AI mental health companion built with an agent architecture and specialist healthcare models (MedGemma). Features emotional support, empathetic responses, and life-saving escalation via emergency calling with Twilio integration.</div>
+      <div class="project-stack">
+        <span class="project-tech tech-ai">Python</span>
+        <span class="project-tech tech-ai">MedGemma</span>
+        <span class="project-tech tech-ai">LangChain</span>
+        <span class="project-tech tech-ai">Twilio</span>
+        <span class="project-tech tech-ai">Streamlit</span>
+        <span class="project-tech tech-ai">AI Agents</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/rutik1817" target="_blank" class="project-link">↗ GitHub</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- DE ONLY -->
+  <div class="project-section projects-grid" id="tab-de">
+    <div class="project-card de-card">
+      <div class="project-header">
+        <div class="project-icon">📡</div>
+        <span class="project-type-badge badge-de">Data Eng</span>
+      </div>
+      <div class="project-name">Digital Marketing Analytics Pipeline</div>
+      <div class="project-desc">Production-grade ELT pipeline on Azure ingesting 50M+ daily records from Google Ads, Meta Ads, and GA4 — with CDC-based incremental ingestion, Medallion Architecture, and star schema modeling powering BI dashboards.</div>
+      <div class="project-stack">
+        <span class="project-tech tech-de">Python</span>
+        <span class="project-tech tech-de">PySpark</span>
+        <span class="project-tech tech-de">ADF</span>
+        <span class="project-tech tech-de">ADLS Gen2</span>
+        <span class="project-tech tech-de">Azure Databricks</span>
+        <span class="project-tech tech-de">Delta Lake</span>
+        <span class="project-tech tech-de">PostgreSQL</span>
+      </div>
+    </div>
+    <div class="project-card de-card">
+      <div class="project-header">
+        <div class="project-icon">🎮</div>
+        <span class="project-type-badge badge-de">Data Eng</span>
+      </div>
+      <div class="project-name">Gaming User Analytics Platform</div>
+      <div class="project-desc">Scalable PySpark ETL pipelines in Azure Databricks ingesting gaming activity, creator engagement, and subscription data into Delta Lake on Amazon S3 — Gold-layer KPIs queried via Amazon Athena and Redshift.</div>
+      <div class="project-stack">
+        <span class="project-tech tech-de">Azure Databricks</span>
+        <span class="project-tech tech-de">PySpark</span>
+        <span class="project-tech tech-de">Delta Lake</span>
+        <span class="project-tech tech-de">Amazon S3</span>
+        <span class="project-tech tech-de">AWS Glue</span>
+        <span class="project-tech tech-de">Amazon Athena</span>
+        <span class="project-tech tech-de">Redshift</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI ONLY -->
+  <div class="project-section projects-grid" id="tab-ai">
+    <div class="project-card ai-card">
+      <div class="project-header">
+        <div class="project-icon">🤖</div>
+        <span class="project-type-badge badge-ai">AI Project</span>
+      </div>
+      <div class="project-name">AI Data Analyst 2.0</div>
+      <div class="project-desc">Turns natural language questions into executable SQL against a local SQLite database. Uses LangChain with local Ollama models (QwenCoder, DeepSeek-R1) for deterministic, schema-aware query generation.</div>
+      <div class="project-stack">
+        <span class="project-tech tech-ai">Python</span>
+        <span class="project-tech tech-ai">LangChain</span>
+        <span class="project-tech tech-ai">Ollama</span>
+        <span class="project-tech tech-ai">SQLite</span>
+        <span class="project-tech tech-ai">SQLAlchemy</span>
+        <span class="project-tech tech-ai">Streamlit</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/rutik1817" target="_blank" class="project-link">↗ GitHub</a>
+      </div>
+    </div>
+    <div class="project-card ai-card">
+      <div class="project-header">
+        <div class="project-icon">🏥</div>
+        <span class="project-type-badge badge-ai">AI Project</span>
+      </div>
+      <div class="project-name">Medical Knowledge Chatbot</div>
+      <div class="project-desc">RAG-powered medical chatbot that embeds and indexes medical PDFs using FAISS vector store and HuggingFace models via LangChain. Users query medical knowledge bases through a Streamlit interface with semantic retrieval.</div>
+      <div class="project-stack">
+        <span class="project-tech tech-ai">Python</span>
+        <span class="project-tech tech-ai">LangChain</span>
+        <span class="project-tech tech-ai">FAISS</span>
+        <span class="project-tech tech-ai">HuggingFace</span>
+        <span class="project-tech tech-ai">PyPDF</span>
+        <span class="project-tech tech-ai">Streamlit</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/rutik1817" target="_blank" class="project-link">↗ GitHub</a>
+      </div>
+    </div>
+    <div class="project-card ai-card">
+      <div class="project-header">
+        <div class="project-icon">🧠</div>
+        <span class="project-type-badge badge-ai">AI Project</span>
+      </div>
+      <div class="project-name">SafeSpace — AI Therapist</div>
+      <div class="project-desc">Compassionate AI mental health companion built with an agent architecture and specialist healthcare models (MedGemma). Features emotional support, empathetic responses, and emergency escalation via Twilio.</div>
+      <div class="project-stack">
+        <span class="project-tech tech-ai">Python</span>
+        <span class="project-tech tech-ai">MedGemma</span>
+        <span class="project-tech tech-ai">LangChain</span>
+        <span class="project-tech tech-ai">Twilio</span>
+        <span class="project-tech tech-ai">Streamlit</span>
+        <span class="project-tech tech-ai">AI Agents</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/rutik1817" target="_blank" class="project-link">↗ GitHub</a>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:1.5rem; text-align:right;">
+    <a href="https://github.com/rutik1817" target="_blank" class="gh-link">
+      ⬡ View all on GitHub ↗
+    </a>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">Academic background</div>
+  <div class="section-title">Education</div>
+  <div class="edu-list">
+    <div class="edu-card">
+      <div>
+        <div class="edu-degree">Master of Computer Applications (MCA)</div>
+        <div class="edu-school">KLE CET, Chikodi</div>
+      </div>
+      <div class="edu-meta">
+        <div class="edu-year">2023 – 2025</div>
+        <div class="edu-cgpa">CGPA: 7.5 / 10</div>
+      </div>
+    </div>
+    <div class="edu-card">
+      <div>
+        <div class="edu-degree">Bachelor of Computer Applications (BCA)</div>
+        <div class="edu-school">KLE BCA College, Nipani</div>
+      </div>
+      <div class="edu-meta">
+        <div class="edu-year">2020 – 2023</div>
+        <div class="edu-cgpa">CGPA: 7.10 / 10</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certs">
+  <div class="section-label">Credentials</div>
+  <div class="section-title">Certifications</div>
+  <div class="certs-grid">
+    <div class="cert-card">
+      <div>
+        <div>Data Engineering on AWS – Foundations</div>
+        <div class="cert-issuer">Amazon · AWS Training & Certification</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div>
+        <div>McKinsey Forward Program</div>
+        <div class="cert-issuer">McKinsey & Company · Dec 2025</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div>
+        <div>Google Data Analytics Certificate</div>
+        <div class="cert-issuer">Google · Coursera · Jul 2024</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div>
+        <div>Data Structures & Algorithms (Java)</div>
+        <div class="cert-issuer">Apna College · May 2024</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Say hello</div>
+  <div class="section-title">Get in touch</div>
+  <p style="color:var(--muted);font-size:14px;margin-bottom:1.6rem;max-width:480px;">
+    Open to data engineering roles, AI/ML data projects, freelance work, and conversations about pipelines, cloud infra, and LLM-powered data tools.
+  </p>
+  <div class="contact-row">
+    <a href="mailto:rutikk954@gmail.com" class="contact-card">
+      <span class="contact-icon">✉️</span>
+      <span>rutikk954@gmail.com</span>
+    </a>
+    <a href="https://www.linkedin.com/in/rutik1817" target="_blank" class="contact-card">
+      <span class="contact-icon">🔗</span>
+      <span>linkedin.com/in/rutik1817</span>
+    </a>
+    <a href="https://github.com/rutik1817" target="_blank" class="contact-card">
+      <span class="contact-icon">⬡</span>
+      <span>github.com/rutik1817</span>
+    </a>
+    <div class="contact-card" style="cursor:default;">
+      <span class="contact-icon">📍</span>
+      <span>Bengaluru, Karnataka, India</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Built with care · Rutik Koli © 2025
+</footer>
+
+<script>
+  function showTab(tab, btn) {
+    // hide all sections
+    document.querySelectorAll('.project-section').forEach(s => s.classList.remove('active'));
+    // deactivate all buttons
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      b.classList.remove('active', 'active-purple');
+    });
+    // show selected
+    document.getElementById('tab-' + tab).classList.add('active');
+    // style button
+    if (tab === 'ai') {
+      btn.classList.add('active-purple');
+    } else {
+      btn.classList.add('active');
+    }
+  }
+</script>
+
+</body>
+</html>
